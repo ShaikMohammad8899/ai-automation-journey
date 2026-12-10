@@ -1,0 +1,170 @@
+{
+  "name": "Day 01 - Hello Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ce9128e1-b020-45e4-b411-31c33a28d7c0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a90c6b60-ef24-4cba-b15d-be91feb6377a",
+              "name": "name",
+              "value": "Yaseer Shaik",
+              "type": "string"
+            },
+            {
+              "id": "774b528f-cec3-4dc9-8681-1e41a83c7f1c",
+              "name": "city",
+              "value": "Mumbai",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8b53fd05-bbb8-42ee-bf12-0b1deef6e5e0",
+      "name": "Set Input"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "073266b3-730e-4ed6-b20a-e74abdf6741b",
+              "leftValue": "={{ ($json.name || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "94bbb58e-9b7b-4b41-a9fb-3d3649fdcdec",
+      "name": "Name provided?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Read every incoming item (n8n always hands us a list)\nconst items = $input.all();\n\n// Work out the current hour in India (24-hour clock, 0-23)\nconst hour = Number(\n  new Intl.DateTimeFormat('en-GB', {\n    hour: 'numeric',\n    hourCycle: 'h23',\n    timeZone: 'Asia/Kolkata'\n  }).format(new Date())\n);\n\n// Choose a greeting based on the hour\nlet part = 'evening';\nif (hour < 12) part = 'morning';\nelse if (hour < 17) part = 'afternoon';\n\n// Return one new item per input item\nreturn items.map(item => ({\n  json: {\n    name: item.json.name,\n    city: item.json.city,\n    hour: hour,\n    greeting: `Good ${part}, ${item.json.name}! It is ${hour}:00 hours in India. Welcome to AI automation.`\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -48
+      ],
+      "id": "5c384032-231f-42ba-b18d-290ecd1efeb9",
+      "name": "Build Greeting"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "efeab3fd-95e0-49a3-9ec6-ea725fa6e122",
+              "name": "error",
+              "value": "No name provided. Please enter a name.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        640,
+        96
+      ],
+      "id": "e8db096b-b8f1-4902-b89b-11a351e84103",
+      "name": "Error Message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Input": {
+      "main": [
+        [
+          {
+            "node": "Name provided?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Name provided?": {
+      "main": [
+        [
+          {
+            "node": "Build Greeting",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7a5ad3ea-fe57-4ea5-ae67-b0d7a3231630",
+  "meta": {
+    "instanceId": "8ea82dfea422c6c686b48a94b21625dc28fd3d10ee2bb877561f3f3befb6fe16"
+  },
+  "nodeGroups": [],
+  "id": "iU2hT1yf6kgRMiy4",
+  "tags": []
+}
