@@ -74,4 +74,4 @@ intake and order checks.
 n8n Community Edition (local), JavaScript, Node.js
 
 ## Demo video
-(Link to be added)
+[Watch the 1-minute demo on YouTube](https://youtu.be/rgDT55jB_c4)
